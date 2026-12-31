@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "plugins": {
+    "security-guidance": {
+      "components": {
+        "commands": [
+          {"name": "status", "description": "How to turn security-guidance layers off"}
+        ],
+        "hooks": [
+          {"event": "UserPromptSubmit"},
+          {"event": "PostToolUse"},
+          {"event": "Stop"}
+        ]
+      }
+    },
+    "you-should-know": {
+      "components": {
+        "commands": [
+          {"name": "enable", "description": "Turn on you-should-know observer notes"},
+          {"name": "disable", "description": "Turn off you-should-know observer notes"},
+          {"name": "learn-more", "description": "Explain the current note"},
+          {"name": "knew-this", "description": "Mark the current note as already known"},
+          {"name": "dismiss", "description": "Dismiss the current note"},
+          {"name": "quote", "description": "Print the current note to paste"}
+        ],
+        "hooks": [
+          {"event": "UserPromptSubmit"},
+          {"event": "PostToolUse"},
+          {"event": "SubagentStart"},
+          {"event": "SubagentStop"}
+        ]
+      }
+    }
+  }
+}
