@@ -9,7 +9,7 @@ MIT for new code. Copied Anthropic files under `plugins/security-guidance/hooks/
 
 ## Install
 
-Python 3.9+ on `PATH`. Official `grok` CLI signed in (SuperGrok is enough; no API key required).
+Python 3.9+ on `PATH`. Official `grok` CLI signed in (SuperGrok is enough; no API key required). Target CLI is Grok Build **2.0.31** (`grok update --channel unified`); 2.0.31 embeds the same public TUI plugin/hook surface as 1.0.122.
 
 ```bash
 grok plugin marketplace add HortonSoftware/grok-plugins

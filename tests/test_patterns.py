@@ -79,6 +79,16 @@ def test_extract_write():
     assert content == "print(1)"
 
 
+def test_extract_cursor_preset_write_contents():
+    content = checks.extract_content_from_input(
+        "Write", {"path": r"C:\proj\app.py", "contents": "os.system(x)"}
+    )
+    assert "os.system" in content
+    assert checks.tool_file_path({"path": r"C:\proj\app.py"}).endswith("app.py")
+    assert checks.is_edit_tool("StrReplace")
+    assert checks.is_shell_tool("Shell")
+
+
 def test_shell_command_grok_name():
     assert checks.is_shell_tool("run_terminal_cmd")
     assert checks.is_shell_tool("run_terminal_command")

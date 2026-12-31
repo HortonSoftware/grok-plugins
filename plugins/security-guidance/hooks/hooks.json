@@ -14,7 +14,7 @@
     ],
     "PostToolUse": [
       {
-        "matcher": "search_replace|Write|Edit|MultiEdit|NotebookEdit",
+        "matcher": "search_replace|Write|Edit|MultiEdit|NotebookEdit|StrReplace|EditNotebook|hashline_edit",
         "hooks": [
           {
             "type": "command",
@@ -24,7 +24,7 @@
         ]
       },
       {
-        "matcher": "Bash|run_terminal_command|run_terminal_cmd",
+        "matcher": "Bash|run_terminal_command|run_terminal_cmd|Shell",
         "hooks": [
           {
             "type": "command",

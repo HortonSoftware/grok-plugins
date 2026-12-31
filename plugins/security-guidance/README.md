@@ -44,4 +44,4 @@ User rules: `grok-security-guidance.md` or `claude-security-guidance.md` next to
 
 ## Parity notes
 
-See the repository README. Compared with the Claude plugin: Stop review is synchronous (no background rewake); Grok `search_replace` is treated as Write/Edit; Windows uses `run.py` instead of a bash launcher.
+See the repository README. Compared with the Claude plugin: Stop review is synchronous (no background rewake); Grok `search_replace` (and Cursor-preset `StrReplace` / `Write` with `path`+`contents`) is treated as Write/Edit; Windows uses `run.py` instead of a bash launcher. Verified against Grok Build 2.0.31 (unified; public TUI 1.0.122).

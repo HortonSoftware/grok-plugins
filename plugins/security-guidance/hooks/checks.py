@@ -98,8 +98,8 @@ def check_patterns(file_path, content, is_edit=False):
 
 
 EDIT_TOOLS = {
-    "write", "edit", "multiedit", "notebookedit", "search_replace",
-    "strreplace", "str_replace",
+    "write", "edit", "multiedit", "notebookedit", "editnotebook",
+    "search_replace", "strreplace", "str_replace", "hashline_edit",
 }
 SHELL_TOOLS = {
     "bash", "run_terminal_command", "run_terminal_cmd", "shell",
@@ -123,7 +123,7 @@ def is_shell_tool(name: str) -> bool:
 def tool_file_path(tool_input: dict) -> str:
     if not isinstance(tool_input, dict):
         return ""
-    for key in ("file_path", "filePath", "path", "target_file"):
+    for key in ("file_path", "filePath", "path", "target_file", "target_notebook"):
         value = tool_input.get(key)
         if isinstance(value, str) and value:
             return value
@@ -136,22 +136,26 @@ def extract_content_from_input(tool_name, tool_input, tool_response=None):
         return ""
     name = normalize_tool_name(tool_name)
     lower = name.lower()
-    if lower in ("write",) or (lower == "search_replace" and "content" in tool_input and "old_string" not in tool_input):
-        return tool_input.get("content", "") or ""
-    if lower in ("edit", "search_replace", "strreplace", "str_replace"):
-        return tool_input.get("new_string", "") or tool_input.get("newString", "") or ""
     if lower == "multiedit":
         edits = tool_input.get("edits", [])
         if edits:
-            return " ".join(edit.get("new_string", "") or edit.get("newString", "") for edit in edits)
+            return " ".join(
+                edit.get("new_string", "") or edit.get("newString", "") or ""
+                for edit in edits
+            )
         return ""
-    if lower == "notebookedit":
+    if lower in ("notebookedit", "editnotebook"):
         if tool_input.get("edit_mode") == "delete":
             return ""
         if isinstance(tool_response, dict) and tool_response.get("error"):
             return ""
         new_source = tool_input.get("new_source", "")
         return new_source if isinstance(new_source, str) else ""
+    # Grok TUI: content / new_string. Cursor-preset Write: contents; path is the file.
+    for key in ("new_string", "newString", "contents", "content"):
+        value = tool_input.get(key)
+        if isinstance(value, str) and value:
+            return value
     return ""
 
 
