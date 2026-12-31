@@ -1,0 +1,31 @@
+security-guidance
+=================
+
+New Grok Build orchestration in this plugin (hook.py, grok_cli.py, run.py,
+checks.py tool-name mapping, commands, plugin.json) is licensed under the MIT
+License. See the repository LICENSE file.
+
+The following files are copied, with modifications noted in-file, from
+Anthropic's security-guidance plugin
+(https://github.com/anthropics/claude-plugins-official/tree/main/plugins/security-guidance)
+and remain under the Apache License, Version 2.0. See LICENSE in this
+directory.
+
+  hooks/_base.py
+  hooks/patterns.py
+  hooks/crypto_patterns.py
+  hooks/crypto_config_patterns.py
+  hooks/crypto_languages.py
+  hooks/workflow_patterns.py
+  hooks/key_scan.py
+  hooks/extensibility.py
+  hooks/gitutil.py
+  hooks/session_state.py
+  hooks/review_api.py
+  hooks/diffstate.py
+  hooks/reporesolve.py
+  hooks/checks.py (check_patterns and related helpers)
+
+Copyright 2026 Anthropic, PBC
+Licensed under the Apache License, Version 2.0
+http://www.apache.org/licenses/LICENSE-2.0

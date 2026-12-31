@@ -1,0 +1,31 @@
+{
+  "name": "HortonSoftware grok-plugins",
+  "description": "Grok Build ports of security-guidance and you-should-know.",
+  "owner": {
+    "name": "Horton Software"
+  },
+  "plugins": [
+    {
+      "name": "security-guidance",
+      "description": "Regex warnings on edits, end-of-turn diff review, and commit/push review with a local secret scan.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Horton Software"
+      },
+      "source": "./plugins/security-guidance",
+      "tags": ["security", "hooks"],
+      "keywords": ["security", "hooks"]
+    },
+    {
+      "name": "you-should-know",
+      "description": "Occasional observer notes about the session. Off until enabled.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Horton Software"
+      },
+      "source": "./plugins/you-should-know",
+      "tags": ["observer", "hooks"],
+      "keywords": ["observer", "hooks"]
+    }
+  ]
+}

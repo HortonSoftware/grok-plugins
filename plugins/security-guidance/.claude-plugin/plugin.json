@@ -1,0 +1,10 @@
+{
+  "name": "security-guidance",
+  "version": "0.1.0",
+  "description": "Regex warnings on edits, end-of-turn diff review, and commit/push review with a local secret scan.",
+  "author": {
+    "name": "Horton Software"
+  },
+  "license": "MIT",
+  "keywords": ["security", "hooks"]
+}

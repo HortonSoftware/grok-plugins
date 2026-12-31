@@ -1,0 +1,10 @@
+{
+  "name": "you-should-know",
+  "version": "0.1.0",
+  "description": "Occasional observer notes about the session. Off until enabled.",
+  "author": {
+    "name": "Horton Software"
+  },
+  "license": "MIT",
+  "keywords": ["observer", "hooks"]
+}
